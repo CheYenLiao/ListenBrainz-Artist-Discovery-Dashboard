@@ -1,0 +1,17 @@
+{
+  "popularity_rows": 1124225,
+  "named_rows": 117444,
+  "artists_total": 5228,
+  "artists_with_named_tracks": 3628,
+  "artist_credited_plays_total": 375546080,
+  "artist_credited_plays_in_named_rows": 137687086,
+  "tagged_artists": 3282,
+  "untagged_artists": 1946,
+  "distinct_tags_before_merge": 1976,
+  "distinct_tags_after_merge": 1905,
+  "tag_rows_without_popularity_artist": 65,
+  "placeholder_artists": 6,
+  "collab_pairs": 39635,
+  "default_min_top_track_listeners": 20,
+  "artists_meeting_default_min": 4272
+}
