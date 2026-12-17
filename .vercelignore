@@ -1,0 +1,8 @@
+dist/
+tests/
+design/
+*.ipynb
+*.py
+*.md
+processed/dashboard_*.csv
+__pycache__/

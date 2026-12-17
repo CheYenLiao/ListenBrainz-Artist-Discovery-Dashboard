@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore shared song credits around one artist at a time." />
+    <title>Who shares their songs? · Reach × Replay</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./pages/collab/entry.css" />
+  </head>
+  <body>
+    <div class="page-sheet">
+      <a class="skip-link" href="#main">Skip to collaboration map</a>
+      <div id="page-navigation"></div>
+      <main id="main" class="page-main">
+        <div id="load-error" class="load-error" role="alert" hidden></div>
+        <section class="collab-section" aria-labelledby="collab-title">
+          <header class="page-heading collab-header">
+            <div class="collab-heading-copy">
+              <h1 id="collab-title">Who shares their songs?</h1>
+              <p>Choose an artist to explore shared song credits. Click a collaborator to make them the center of the map.</p>
+            </div>
+            <label class="page-search" for="collab-search">Find an artist <input id="collab-search" type="search" list="collab-options" placeholder="Artist name" /><datalist id="collab-options"></datalist></label>
+            <p id="collab-search-status" class="sr-only" aria-live="polite"></p>
+          </header>
+          <div id="collab-chips" class="collab-chips"><span>Try:</span></div>
+          <div class="network-panel">
+            <svg id="collab-network" viewBox="0 0 1040 580" role="img" aria-labelledby="network-title network-description">
+              <title id="network-title">Shared song credits network</title>
+              <desc id="network-description">Marbles represent artists. Curved links show songs shared by two artists.</desc>
+              <defs id="collab-defs"></defs>
+              <g id="collab-links"></g>
+              <g id="collab-nodes"></g>
+            </svg>
+            <aside id="spotlight" class="spotlight" aria-label="Connection spotlight">
+              <button id="spotlight-tab" class="spotlight-tab" type="button" aria-expanded="false" aria-controls="spotlight-content">Spotlight</button>
+              <div id="spotlight-content" class="spotlight-content" aria-live="polite"></div>
+            </aside>
+          </div>
+          <div class="network-tools">
+            <button id="show-more-collabs" class="outline-button" type="button" hidden>Show more</button>
+          </div>
+          <div class="network-legend" aria-label="Network legend">
+            <span class="legend-size"><i></i>bigger marble = more songs with the center</span>
+            <span class="legend-width"><i></i>thicker line = more songs together</span>
+            <span><i class="legend-swatch legend-blue"></i>blue = replayed more than typical</span>
+            <span><i class="legend-swatch legend-rose"></i>rose = replayed less</span>
+            <span><i class="legend-swatch legend-neutral"></i>grey = too few listeners to judge</span>
+            <button id="reset-layout" class="outline-button" type="button">Reset layout</button>
+          </div>
+          <p class="collab-footnote">Shared credits include features, duets, backing bands, and orchestras. Placeholder names like Various Artists are left out.</p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="./pages/collab/page.mjs"></script>
+  </body>
+</html>

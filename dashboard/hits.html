@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="See whether one song or a wider catalog carries each artist's listening." />
+    <title>Hits vs. catalog · Reach vs. replay</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./pages/hits/entry.css" />
+  </head>
+  <body>
+    <div class="page-sheet">
+      <a class="skip-link" href="#main">Skip to hits vs. catalog</a>
+      <div id="page-navigation"></div>
+      <main id="main" class="page-main">
+      <div id="load-error" class="load-error" role="alert" hidden></div>
+      <section class="hits-section" aria-labelledby="hits-title">
+        <header class="page-heading hits-header">
+          <div class="hits-heading-copy">
+            <h1 id="hits-title">One song or many?</h1>
+            <p>How much of an artist's listening comes from their single biggest song.</p>
+            <div id="hit-chips" class="hit-chips"><span>Try:</span></div>
+          </div>
+          <label class="page-search" for="hit-search">Find an artist <input id="hit-search" type="search" list="hit-options" placeholder="Artist name" /><datalist id="hit-options"></datalist></label>
+        </header>
+        <div class="chart-note-layout">
+          <div>
+            <div class="hits-chart" aria-label="Artists grouped by the share of plays from their top song">
+              <div class="hits-chart-inner">
+                <div class="hit-end-labels"><span>Spread across the catalog</span><span>One song carries it</span></div>
+                <div id="hit-bars" class="hit-bars"></div>
+                <div class="hit-percent-axis" aria-hidden="true"><span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>100%</span></div>
+                <div class="hit-axis-label">Share of plays from their top song</div>
+              </div>
+            </div>
+            <aside class="feature-note">
+              <p>Many artists out here got most of their plays from one feature on a bigger act's song.</p>
+              <a href="./collab.html">See the Collab map</a>
+            </aside>
+          </div>
+          <aside id="hit-note" class="side-note hits-note" aria-live="polite"></aside>
+        </div>
+      </section>
+      </main>
+    </div>
+    <script type="module" src="./pages/hits/page.mjs?v=20261108-note-panel"></script>
+  </body>
+</html>

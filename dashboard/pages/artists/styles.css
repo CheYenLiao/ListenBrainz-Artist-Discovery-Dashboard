@@ -1,0 +1,29 @@
+.artists-header, .artists-main { width: min(100%, var(--size-page)); margin-inline: auto; padding-inline: var(--space-page); }
+.artists-header { padding-block: var(--space-page-top) var(--space-lg); }
+.artists-header h1 { margin: var(--space-0); font-size: var(--font-size-page-title); line-height: var(--line-height-heading); }
+.artists-header > p:last-child { max-width: var(--size-copy); margin: var(--space-xs) var(--space-0) var(--space-0); color: var(--color-ink-muted); font-size: var(--font-size-body); }
+.artists-main { padding-block: var(--space-0) var(--space-page-bottom); }
+.coverage { padding-block: var(--space-0); }
+.coverage-bars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+.coverage-item p { display: flex; justify-content: space-between; gap: var(--space-md); margin: var(--space-0) var(--space-0) var(--space-xs); }
+.coverage-item span { color: var(--color-ink-muted); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; }
+.proportion { height: var(--space-xs); background: var(--color-ink-soft); overflow: hidden; }
+.proportion i { display: block; height: 100%; background: var(--color-ink); }
+.coverage-note { margin: var(--space-lg) var(--space-0) var(--space-0); color: var(--color-ink-muted); }
+.artist-tools { margin-top: var(--space-section); }
+.filter-summary-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(var(--size-control-artist), .45fr); align-items: center; gap: var(--space-md); padding-bottom: var(--space-lg); }
+.artist-name-search { display: grid; gap: var(--space-xs); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); }
+.artists-filter-panel { display: grid; grid-template-columns: minmax(var(--size-control-tag), 1.5fr) minmax(var(--size-control-toggle), .7fr) minmax(var(--size-control-votes), .5fr) minmax(var(--size-control-audience), 1fr) minmax(var(--size-control-artist), 1fr); align-items: start; gap: var(--space-xl); padding-block: var(--space-xl); border-top: var(--border-thin) solid var(--color-ink-soft); }
+.segment-filters { grid-template-columns: 1fr; }
+.table-section { padding-top: var(--space-section); }
+
+@media (max-width: 72rem) {
+  .filter-summary-row { grid-template-columns: auto 1fr auto; }
+  .artist-name-search { grid-column: 1 / -1; }
+  .artists-filter-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 48rem) {
+  .filter-summary-row, .artists-filter-panel, .coverage-bars { grid-template-columns: 1fr; }
+  .filter-summary-row > * { grid-column: auto; }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "reach-replay-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-site.mjs"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

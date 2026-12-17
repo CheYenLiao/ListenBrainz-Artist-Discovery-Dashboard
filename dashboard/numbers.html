@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="How the reach and replay dashboard measures artists and songs." />
+    <title>How the numbers work · Reach × Replay</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./pages/numbers/entry.css" />
+  </head>
+  <body>
+    <div class="page-sheet">
+      <a class="skip-link" href="#main">Skip to how the numbers work</a>
+      <div id="page-navigation"></div>
+      <main id="main" class="numbers-main">
+      <header class="numbers-header">
+        <h1>How the numbers work</h1>
+        <p>How this dashboard measures reach, replay, and shared song credits.</p>
+      </header>
+
+      <section>
+        <h2>Where does the data come from?</h2>
+        <p>ListenBrainz is a free service where people log the music they play. This sample, collected June 10, 2025, covers 5,228 artists and just over a million songs. Each distinct version, live performance, or remix counts as its own song. For each song, the data gives listeners (different people who played it) and plays (total plays). About 10% of songs have a title, so artist numbers use all songs while titles appear only in song lists.</p>
+      </section>
+
+      <section>
+        <h2>What are we measuring?</h2>
+        <ol>
+          <li><strong>Reach:</strong> how many people played an artist's most popular song. This is a minimum audience; listener counts cannot be added across songs because the same person may play several.</li>
+          <li><strong>Replay:</strong> total plays divided by total listeners, summed song by song. A song with more plays has more influence on the average.</li>
+          <li><strong>Compared by audience size:</strong> we order all 5,228 artists by reach, split them into 20 equal groups, and use each group's median plays per listener as the typical value for that size. 1× is the group median; 2× is twice that value.</li>
+        </ol>
+        <div class="table-scroll">
+          <table class="example-table">
+            <thead><tr><th scope="col">Song</th><th scope="col">Listeners</th><th scope="col">Plays</th></tr></thead>
+            <tbody>
+              <tr><td>Song A</td><td>3</td><td>12</td></tr>
+              <tr><td>Song B</td><td>1</td><td>1</td></tr>
+              <tr><th scope="row">Artist total</th><td>4</td><td>13</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>13 ÷ 4 = 3.25 plays per listener.</strong></p>
+      </section>
+
+      <section>
+        <h2>How do the groups work?</h2>
+        <p>Artists whose top song has fewer than 20 listeners are hidden by default because tiny audiences can produce extreme numbers by chance. Broad reach starts at 400 listeners; below that is niche. High replay starts at 1×; below that is low replay. You can move both thresholds on the map.</p>
+      </section>
+
+      <section>
+        <h2>What about genres?</h2>
+        <p>Genres come from MusicBrainz tags added to artists. Spelling differences are merged, so "hip hop", "hip-hop" and "hiphop" count as one. A tag counts as a genre when MusicBrainz lists it as one, and a genre needs at least 50 artists to get a record. Record size shows the artist count, label color shows replay relative to the 1× line, and faster spinning means more replays.</p>
+      </section>
+
+      <section>
+        <h2>Hits vs. catalog</h2>
+        <p>This is the share of an artist's plays that come from their single most-played song. The median share is 13%. Artists with fewer than 10 songs are left out because one song naturally takes a large share in a small set.</p>
+      </section>
+
+      <section>
+        <h2>Collab map</h2>
+        <p>Two artists are connected when they share song credits, including features, duets, backing bands, and orchestras. Six placeholder names, like Various Artists and [unknown], are left out of this view.</p>
+      </section>
+
+      <section>
+        <h2>What can't this tell you?</h2>
+        <ul>
+          <li>It measures playing the same song again, not exploring an artist's catalog. A fan who plays ten different songs once each looks like low replay.</li>
+          <li>It doesn't show when plays happened, so there are no trends.</li>
+          <li>ListenBrainz users are a self-selected group, so this isn't overall popularity.</li>
+          <li>It doesn't predict which artists will grow.</li>
+          <li>Six entries aren't real artists. MusicBrainz uses placeholder names like Various Artists and [unknown] to group songs with no clear artist. They're 0.1% of plays and don't change the findings.</li>
+        </ul>
+      </section>
+      </main>
+    </div>
+    <script type="module" src="./pages/numbers/page.mjs"></script>
+  </body>
+</html>

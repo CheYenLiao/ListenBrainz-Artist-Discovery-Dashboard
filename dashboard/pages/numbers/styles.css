@@ -1,0 +1,9 @@
+.numbers-main { width: min(100%, var(--size-page)); margin-inline: auto; padding-inline: var(--space-page); padding-bottom: var(--space-page-bottom); }
+.numbers-header { max-width: var(--size-copy); padding-block: var(--space-page-top) var(--space-lg); }
+.numbers-header h1 { margin: var(--space-0); font-size: var(--font-size-page-title); line-height: var(--line-height-heading); }
+.numbers-main section { max-width: var(--size-copy); padding-top: var(--space-section); }
+.numbers-main h2 { margin: var(--space-0) var(--space-0) var(--space-lg); font-size: var(--font-size-h2); line-height: var(--line-height-heading); }
+.numbers-main p, .numbers-main li { max-width: var(--size-copy); }
+.numbers-main li + li { margin-top: var(--space-sm); }
+.example-table { width: 100%; border-collapse: collapse; background: var(--color-surface); font-variant-numeric: tabular-nums; }
+.example-table th, .example-table td { padding: var(--space-sm); border: var(--border-chart) solid var(--color-chart-border); text-align: left; }
