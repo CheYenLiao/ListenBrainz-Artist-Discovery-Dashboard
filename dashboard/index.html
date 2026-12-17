@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore artist reach, replay, and genre patterns in the ListenBrainz sample." />
+    <title>Reach × Replay</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-sheet">
+      <a class="skip-link" href="#main">Skip to dashboard</a>
+      <div id="page-navigation"></div>
+      <main id="main" class="home-main">
+        <header class="home-heading">
+          <h1>Reach × Replay</h1>
+        </header>
+
+        <section class="home-intro" aria-labelledby="intro-title">
+          <button id="intro-toggle" class="intro-toggle" type="button" aria-expanded="false" aria-controls="intro-body">
+            <span id="intro-title">Read intro</span><span class="intro-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div id="intro-body" class="intro-fold">
+            <div>
+              <div class="intro-copy">
+                <p>Have you ever wondered which songs keep people coming back? Or wondered if there are artists who are widely known but rarely replayed? Think about the concerts you've been to. At some, the whole crowd knows every song. At others, most people came for the one song they knew. Both artists can fill a room, but their audiences behave very differently.</p>
+                <p>For every artist in this dashboard we explore 2 things:</p>
+                <ol>
+                  <li>How many people played their biggest song (<strong>reach</strong>)</li>
+                  <li>How many times, on average, did a listener replay their songs (<strong>replay</strong>)</li>
+                </ol>
+                <p>Since bigger artists naturally get more replays, each artist is compared with others around the same size. We made 20 groups of similar sized artists, and the middle artist of each group is the <strong>typical</strong> for their group.</p>
+                <p>Happy exploring!</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="load-error" class="load-error" role="alert" hidden></div>
+
+        <section id="opening-slider" class="opening-slider" aria-label="Five charts about reach and replay">
+          <p class="slider-context">1× is typical for artists of similar size.</p>
+          <div class="slider-progress" role="progressbar" aria-label="Story progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+            <span id="slider-progress-fill"></span>
+          </div>
+          <div class="slider-meta">
+            <span id="slider-counter" aria-live="polite">1 of 5</span>
+            <div class="slider-controls">
+              <span>Swipe, drag, or use arrows</span>
+              <button id="slider-previous" class="slider-arrow slider-arrow-previous" type="button" aria-label="Previous slide" hidden>←</button>
+              <button id="slider-next" class="slider-arrow slider-arrow-next" type="button" aria-label="Next slide">→</button>
+            </div>
+          </div>
+          <div id="slider-viewport" class="slider-viewport" tabindex="0" aria-label="Slide 1 of 5">
+            <div id="slider-track" class="slider-track"></div>
+          </div>
+          <div id="slider-dots" class="slider-dots" aria-label="Choose a slide"></div>
+        </section>
+
+        <section class="ranked-section" aria-labelledby="ranked-title">
+          <div class="section-heading compact-heading"><h2 id="ranked-title">Most and least replayed for their size</h2></div>
+          <div class="ranked-grid"><div><h3>Most replayed</h3><ol id="most-list"></ol></div><div><h3>Least replayed</h3><ol id="least-list"></ol></div></div>
+          <a class="browse-artists-button" href="./artists.html">Browse all artists</a>
+        </section>
+
+        <section id="genres" class="genres-section" aria-labelledby="genres-title">
+          <header class="section-heading genre-heading">
+            <div>
+              <h2 id="genres-title">Compare genres</h2>
+              <p>See how replay rates change across genres.</p>
+            </div>
+          </header>
+          <div id="genre-visual-key" class="genre-visual-key" aria-label="Genre record key"></div>
+          <div class="genre-order genre-order-top"><span>More replays</span><i></i></div>
+          <div class="genre-story-wrap">
+            <svg id="genre-thread" class="genre-thread" aria-hidden="true"><path></path></svg>
+            <div id="genre-records" class="genre-records"></div>
+          </div>
+          <div class="genre-footer">
+            <span id="genre-count"></span>
+            <button id="show-all-genres" class="outline-button" type="button">Show all genres</button>
+          </div>
+          <div class="genre-order genre-order-bottom"><span>Fewer replays</span><i></i></div>
+          <table class="sr-only" id="genre-table">
+            <caption>Accessible genre comparison</caption>
+            <thead><tr><th scope="col">Genre</th><th scope="col">Artists</th><th scope="col">Score</th><th scope="col">Typical top-song listeners</th></tr></thead>
+            <tbody id="genre-table-body"></tbody>
+          </table>
+        </section>
+      </main>
+
+      <dialog id="artist-dialog" class="artist-dialog" aria-labelledby="detail-name"><button id="close-detail" class="dialog-close" type="button" aria-label="Close artist details">×</button><div id="artist-detail"></div></dialog>
+    </div>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
